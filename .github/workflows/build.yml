@@ -71,6 +71,17 @@ jobs:
         with:
           submodules: recursive
 
+      # Git for Windows 2.56.1.windows.2 dropped unzip.exe. setup-vulkan-sdk
+      # extracts ninja with unzip, so restore it when the runner image has none.
+      - name: Install unzip
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+          fi
+          command -v unzip
+          unzip -v >/dev/null
+
       - name: Install Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@v1.2.1
         with:
