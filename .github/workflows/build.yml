@@ -64,7 +64,9 @@ jobs:
           path: /tmp/install
 
   windows:
-    runs-on: windows-latest
+    # windows-latest now ships Visual Studio 2026, where the bundled Boost 1.86
+    # fails to configure and the vc143 DLL names in CMakeLists.txt no longer match.
+    runs-on: windows-2022
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
