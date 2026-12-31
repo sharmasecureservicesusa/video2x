@@ -1,12 +1,6 @@
 name: Issues
 
-on:
-  issues:
-    types:
-      - opened
-      - reopened
-      - closed
-
+on: workflow_dispatch
 jobs:
   label_issues:
     runs-on: ubuntu-latest
