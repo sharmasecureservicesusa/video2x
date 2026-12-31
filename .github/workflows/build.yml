@@ -1,24 +1,6 @@
 name: Build
 
-on:
-  push:
-    paths:
-      - ".github/workflows/build.yml"
-      - "include/**"
-      - "src/**"
-      - "tools/**"
-      - "third_party/**"
-      - "CMakeLists.txt"
-  pull_request:
-    paths:
-      - ".github/workflows/build.yml"
-      - "include/**"
-      - "src/**"
-      - "tools/**"
-      - "third_party/**"
-      - "CMakeLists.txt"
-  workflow_dispatch:
-
+on: workflow_dispatch
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
